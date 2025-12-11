@@ -25,16 +25,31 @@ const Navbar = ({ onOpenContact }) => {
 
     const handleScrollToSection = (e, href) => {
         e.preventDefault();
-        setIsMobileMenuOpen(false);
         const element = document.querySelector(href);
+
         if (element) {
-            const offsetTop = element.offsetTop - 80; // Adjust for sticky navbar height
-            window.scrollTo({
-                top: offsetTop,
-                behavior: 'smooth'
-            });
-            // Update URL hash manually without jumping
+            const offsetTop = element.offsetTop - 80;
+
+            if (isMobileMenuOpen) {
+                setIsMobileMenuOpen(false);
+                // Delay scroll untuk mobile
+                setTimeout(() => {
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }, 150); // 150ms biasanya sudah cukup responsif
+            } else {
+                // Desktop langsung eksekusi
+                window.scrollTo({
+                    top: offsetTop,
+                    behavior: 'smooth'
+                });
+            }
+
             window.history.pushState(null, '', href);
+        } else {
+            setIsMobileMenuOpen(false);
         }
     };
 

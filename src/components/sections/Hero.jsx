@@ -1,7 +1,20 @@
+
 import React from 'react';
 import { motion } from 'framer-motion';
 
 const Hero = ({ onOpenContact }) => {
+    const handleScrollToProjects = (e) => {
+        e.preventDefault();
+        const element = document.querySelector('#projects');
+        if (element) {
+            const offsetTop = element.offsetTop - 80;
+            window.scrollTo({
+                top: offsetTop,
+                behavior: 'smooth'
+            });
+        }
+    };
+
     return (
         <section id="home" className="relative h-screen flex items-center overflow-hidden">
             {/* Background Image */}
@@ -44,7 +57,8 @@ const Hero = ({ onOpenContact }) => {
                         </button>
                         <a
                             href="#projects"
-                            className="bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/30 text-white px-8 py-4 rounded-full font-bold text-lg transition-all text-center hover:bg-white hover:text-primary"
+                            onClick={handleScrollToProjects}
+                            className="bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/30 text-white px-8 py-4 rounded-full font-bold text-lg transition-all text-center hover:bg-white hover:text-primary cursor-pointer"
                         >
                             Lihat Proyek
                         </a>
