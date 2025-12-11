@@ -23,6 +23,21 @@ const Navbar = ({ onOpenContact }) => {
         { name: 'Kontak', href: '#contact' },
     ];
 
+    const handleScrollToSection = (e, href) => {
+        e.preventDefault();
+        setIsMobileMenuOpen(false);
+        const element = document.querySelector(href);
+        if (element) {
+            const offsetTop = element.offsetTop - 80; // Adjust for sticky navbar height
+            window.scrollTo({
+                top: offsetTop,
+                behavior: 'smooth'
+            });
+            // Update URL hash manually without jumping
+            window.history.pushState(null, '', href);
+        }
+    };
+
     return (
         <nav
             className={cn(
@@ -49,8 +64,9 @@ const Navbar = ({ onOpenContact }) => {
                         <a
                             key={link.name}
                             href={link.href}
+                            onClick={(e) => handleScrollToSection(e, link.href)}
                             className={cn(
-                                "font-medium transition-colors hover:text-accent",
+                                "font-medium transition-colors hover:text-accent cursor-pointer",
                                 isScrolled ? "text-primary" : "text-white/90"
                             )}
                         >
@@ -92,8 +108,8 @@ const Navbar = ({ onOpenContact }) => {
                                 <a
                                     key={link.name}
                                     href={link.href}
-                                    className="text-primary font-medium text-lg border-b border-gray-50 pb-2 active:text-accent"
-                                    onClick={() => setIsMobileMenuOpen(false)}
+                                    className="text-primary font-medium text-lg border-b border-gray-50 pb-2 active:text-accent cursor-pointer"
+                                    onClick={(e) => handleScrollToSection(e, link.href)}
                                 >
                                     {link.name}
                                 </a>
